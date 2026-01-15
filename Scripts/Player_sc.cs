@@ -74,7 +74,7 @@ public class Player_sc : MonoBehaviour
 
         if(Input.GetKey(KeyCode.W) && isGrounded)
         {
-            rb.velocity=new Vector2(rb.velocity.x,jumpForce); 
+            rb.linearVelocity=new Vector2(rb.linearVelocity.x,jumpForce); 
             Jump();
             Debug.Log("Zıplama başarılı");
         }
@@ -127,7 +127,7 @@ public class Player_sc : MonoBehaviour
     {
         horizontalInput=Input.GetAxis("Horizontal");
         //verticalInput=Input.GetAxis("Vertical");
-        rb.velocity=new Vector2(horizontalInput*speed,rb.velocity.y);
+        rb.linearVelocity=new Vector2(horizontalInput*speed,rb.linearVelocity.y);
         
         if (horizontalInput!=0 )
         {
@@ -148,7 +148,7 @@ public class Player_sc : MonoBehaviour
         Debug.Log("Attack fonksiyonu çalıştı");
         isAttacking=true;
         anim.SetBool("isAttacking",true);
-        SFXManager_sc.instance.PlayAttack();
+        //SFXManager_sc.instance.PlayAttack();
         attackHitbox.enabled=true;
         StartCoroutine(AttackRoutine());
     }
@@ -166,7 +166,7 @@ public class Player_sc : MonoBehaviour
     void Jump()
     {
         anim.SetTrigger("isJumping");
-        SFXManager_sc.instance.PlayJump();
+        //SFXManager_sc.instance.PlayJump();
         StartCoroutine(JumpRoutine());
     }
 
